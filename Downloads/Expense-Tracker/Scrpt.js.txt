@@ -1,0 +1,40 @@
+let total = 0;
+
+function addExpense(){
+
+let expense=document.getElementById("expense").value;
+let amount=parseInt(document.getElementById("amount").value);
+
+if(expense=="" || isNaN(amount)){
+alert("Enter valid data");
+return;
+}
+
+let table=document.getElementById("expenseList");
+
+let row=table.insertRow();
+
+row.insertCell(0).innerHTML=expense;
+row.insertCell(1).innerHTML="₹"+amount;
+
+let action=row.insertCell(2);
+
+action.innerHTML="<button onclick='deleteExpense(this,"+amount+")'>Delete</button>";
+
+total+=amount;
+
+document.getElementById("total").innerHTML="Total: ₹"+total;
+
+document.getElementById("expense").value="";
+document.getElementById("amount").value="";
+}
+
+function deleteExpense(btn,amount){
+
+btn.parentElement.parentElement.remove();
+
+total-=amount;
+
+document.getElementById("total").innerHTML="Total: ₹"+total;
+
+}
